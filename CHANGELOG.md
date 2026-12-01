@@ -5,7 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.0.7] - Unreleased
+## [0.0.8] - Unreleased
+
+### Changed
+
+- **Coverage now uses tarpaulin's llvm engine** (`coverage-engine:
+  llvm` on the shared `rust-ci.yml` call). The default ptrace engine
+  attributes lines through debug info, so a dependency-only change
+  could start counting lines such as `impl` headers and move the
+  Codecov project figure with no source change.
+- Bumped the pinned `dtolnay/rust-toolchain` (master) and
+  `Swatinem/rust-cache` (v2.9.2 to v2.9.3) actions in the nightly job
+  (#76, folded in via #77).
+
+## [0.0.7] - 2026-11-01
 
 ### Changed
 
@@ -140,6 +153,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Constants` struct with `constant()` and `constants()` methods
 - Basic macro set (`cmn!`, `cmn_parse!`)
 
+[0.0.8]: https://github.com/sebastienrousseau/cmn/compare/v0.0.7...HEAD
+[0.0.7]: https://github.com/sebastienrousseau/cmn/compare/v0.0.6...v0.0.7
 [0.0.6]: https://github.com/sebastienrousseau/cmn/compare/v0.0.5...v0.0.6
 [0.0.5]: https://github.com/sebastienrousseau/cmn/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/sebastienrousseau/cmn/releases/tag/v0.0.4
