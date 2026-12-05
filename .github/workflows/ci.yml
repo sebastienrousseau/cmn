@@ -42,9 +42,14 @@ jobs:
   # main deploys doc.cmnlib.com on Cloudflare Workers; any other pushed
   # branch deploys a workers.dev preview; pull requests only build.
   docs:
+    # docs.yml's GitHub Pages job asks for pages and id-token write, and
+    # GitHub checks that at startup even though host: cloudflare skips
+    # the job; the repository default would grant write to everything.
     permissions:
       contents: read
       actions: read
+      pages: write
+      id-token: write
     uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@main
     with:
       type: rust
