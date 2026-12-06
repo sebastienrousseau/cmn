@@ -18,11 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **The API docs at doc.cmnlib.com are served by Cloudflare Workers**
+- **The API docs are served by Cloudflare Workers**
   instead of GitHub Pages, through the shared `docs.yml` with `host:
   cloudflare`. `/` and `/cmn` now answer with a 301 to
   `/cmn/index.html` (the meta-refresh page is gone), every page gets
   security headers, and a missing page gets a 404 status.
+- **The API docs move to docs.cmnlib.com**, the `docs.` host every
+  project's documentation now uses. doc.cmnlib.com answers with a 301 to
+  the same path on docs.cmnlib.com.
 
 ### Fixed
 
