@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **crates.io releases are published by CI.**
+  `.github/workflows/release.yml` publishes when an annotated `vX.Y.Z`
+  tag matching `Cargo.toml` is pushed. It authenticates with crates.io
+  Trusted Publishing (OIDC), so no long-lived registry token is stored
+  or used, and it skips a version already on crates.io so a re-run is
+  harmless.
+
 ### Changed
 
 - **The API docs at doc.cmnlib.com are served by Cloudflare Workers**
