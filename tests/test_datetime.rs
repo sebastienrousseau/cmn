@@ -671,6 +671,16 @@ mod tests {
         assert!(dt.is_err());
     }
 
+    #[test]
+    fn from_str_matches_parse() {
+        let dt: DateTime = "2026-04-05T14:30:00Z".parse().unwrap();
+        assert_eq!(
+            dt,
+            DateTime::parse("2026-04-05T14:30:00Z").unwrap()
+        );
+        assert!("bad".parse::<DateTime>().is_err());
+    }
+
     // ===============================================================
     // From<SystemTime>
     // ===============================================================

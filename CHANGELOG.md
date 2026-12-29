@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `DateTime` implements `FromStr`, so `"...".parse::<DateTime>()` works
+  alongside the existing `TryFrom<&str>`.
 - **crates.io releases are published by CI.**
   `.github/workflows/release.yml` publishes when an annotated `vX.Y.Z`
   tag matching `Cargo.toml` is pushed. It authenticates with crates.io
