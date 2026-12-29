@@ -55,6 +55,7 @@ jobs:
       type: rust
       redirect-crate: cmn
       host: cloudflare
+      worker-name: cmnlib-docs
       domain: docs.cmnlib.com
     secrets: inherit
 
