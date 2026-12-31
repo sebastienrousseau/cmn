@@ -105,3 +105,8 @@ fn page_examples_print_what_the_page_shows() {
     }
     assert!(shown > 0, "no example of the page shows its output");
 }
+
+#[test]
+fn arguments_that_are_not_options_are_ignored() {
+    assert_eq!(stdout_of(&["unknown"]), stdout_of(&[]));
+}
