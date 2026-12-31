@@ -7,7 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.9]
+
 ### Added
+
+- **`cmn` has a manual page, `man cmn`.** It is written by hand in
+  `man/cmn.1`, because the program reads its own arguments, and a test
+  compares it with `cmn --help` both ways and runs its example.
+- `cmn --help` (`-h`) and `cmn --version` (`-V`). Before, both printed
+  the greeting.
+- A `Makefile` with `make man`, `make install`, `make uninstall` (with
+  `PREFIX` and `DESTDIR`) and `make man-check`, which CI runs: it
+  installs into an empty folder and fails when the page is missing or
+  `man` warns.
 
 - `DateTime` implements `FromStr`, so `"...".parse::<DateTime>()` works
   alongside the existing `TryFrom<&str>`.
@@ -183,7 +195,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Constants` struct with `constant()` and `constants()` methods
 - Basic macro set (`cmn!`, `cmn_parse!`)
 
-[Unreleased]: https://github.com/sebastienrousseau/cmn/compare/v0.0.8...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/cmn/compare/v0.0.9...HEAD
+[0.0.9]: https://github.com/sebastienrousseau/cmn/compare/v0.0.8...v0.0.9
 [0.0.8]: https://github.com/sebastienrousseau/cmn/compare/v0.0.7...v0.0.8
 [0.0.7]: https://github.com/sebastienrousseau/cmn/compare/v0.0.6...v0.0.7
 [0.0.6]: https://github.com/sebastienrousseau/cmn/compare/v0.0.5...v0.0.6

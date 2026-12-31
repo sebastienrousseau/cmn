@@ -1,0 +1,53 @@
+.\" SPDX-License-Identifier: Apache-2.0 OR MIT
+.\" Written by hand: cmn reads its own arguments. tests/test_man.rs compares
+.\" this page with the output of cmn --help and runs the examples.
+.TH CMN 1 2026-12-31 "cmn 0.0.9" "User Commands"
+.SH NAME
+cmn \- print a greeting from the CMN library
+.SH SYNOPSIS
+.B cmn
+.RB [ \-h | \-V ]
+.SH DESCRIPTION
+.B cmn
+prints two lines: a greeting, and what the CMN library is.
+CMN is a library for Rust with mathematical, physical and cryptographic
+constants.
+The program shows that the library is installed and does nothing else.
+To use the constants, add the library to a Rust project.
+.PP
+.B cmn
+ignores arguments that are not in the list below.
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print a short help text and stop.
+.TP
+\fB\-V\fR, \fB\-\-version\fR
+Print the version and stop.
+.SH EXIT STATUS
+.TP
+.B 0
+The greeting, the help text or the version was printed.
+.TP
+.B 1
+.B CMN_TEST_MODE
+is 1.
+.SH ENVIRONMENT
+.TP
+.B CMN_TEST_MODE
+If it is 1, the greeting fails with a simulated error.
+Only the tests of the program need it.
+.SH EXAMPLES
+Print the greeting:
+.PP
+.EX
+$ cmn
+Welcome to \(gaCMN\(ga 👋!
+A Rust library for accessing a collection of mathematical and cryptographic constants.
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/cmn/issues>.
+.SH SEE ALSO
+.BR cargo (1)
+.PP
+The documentation of the library: <https://docs.rs/cmn>
