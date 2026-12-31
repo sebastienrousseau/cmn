@@ -22,6 +22,7 @@ include = [
     "/build.rs",
     "/Cargo.toml",
     "/examples/**",
+    "/man/**",
     "/README.md",
     "/src/**",
     "/tests/**",
@@ -32,7 +33,7 @@ name = "cmn"
 readme = "README.md"
 repository = "https://github.com/sebastienrousseau/cmn/"
 rust-version = "1.89"
-version = "0.0.8"
+version = "0.0.9"
 
 [[bench]]
 name = "benchmark"

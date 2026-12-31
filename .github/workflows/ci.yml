@@ -59,6 +59,32 @@ jobs:
       domain: docs.cmnlib.com
     secrets: inherit
 
+  # Installs into an empty folder and fails when the program has no
+  # manual page there, or when man has a warning about it.
+  man:
+    name: Manual page
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: The page says what cmn --help says
+        run: make man
+
+      - name: The page is installed and has no warnings
+        run: make man-check
+
   # Nightly toolchain tests (optional, continue on error)
   test-nightly:
     name: Test (nightly)
